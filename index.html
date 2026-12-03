@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GK e-commerce</title>
+<meta name="description" content="GK e-commerce V.O.F. is a Dutch trading company in food and non-food products, sold online.">
+<meta name="theme-color" content="#F1E8D9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GK e-commerce">
+<meta property="og:description" content="GK e-commerce V.O.F. is a Dutch trading company in food and non-food products, sold online.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E3D3BB'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='900' font-size='30' text-anchor='middle' fill='%23865D37'%3EGK%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fonts are hosted with the page (SIL Open Font License), so no visitor data goes to Google. */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/bricolage-grotesque.woff2) format("woff2-variations"),url(fonts/bricolage-grotesque.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/instrument-sans.woff2) format("woff2-variations"),url(fonts/instrument-sans.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/instrument-serif.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-display:swap;font-weight:400;src:url(fonts/instrument-serif-italic.woff2) format("woff2")}
+@font-face{font-family:"DM Mono";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/dm-mono-400.woff2) format("woff2")}
+@font-face{font-family:"DM Mono";font-style:normal;font-display:swap;font-weight:500;src:url(fonts/dm-mono-500.woff2) format("woff2")}
+
+:root{
+  /* Layout: one kraft sheet. Asymmetric 5/7 editorial grid, display type pressed into the paper like the logo,
+     registry numbers set in mono like a shipping document. Single visual world, light only. */
+  --paper:#F1E8D9;        /* the sheet */
+  --paper-deep:#E3D3BB;   /* the logo's own kraft tone */
+  --ink:#2C1D11;          /* espresso, running text */
+  --ink-soft:#6B5541;     /* secondary text */
+  --kraft:#865D37;        /* the brown of the mark */
+  --olive:#55642A;        /* leaf: accents and emphasis */
+  --oil:#C9A227;          /* the product: highlights on dark */
+  --espresso:#261910;     /* dark panels */
+  --line:color-mix(in srgb,var(--ink) 14%,transparent);
+
+  --font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --font-serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
+  --font-body:"Instrument Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-mono:"DM Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+
+  --step--1:clamp(.8rem,.77rem + .15vw,.9rem);
+  --step-0:clamp(1rem,.96rem + .2vw,1.125rem);
+  --step-1:clamp(1.15rem,1.06rem + .45vw,1.45rem);
+  --step-2:clamp(1.55rem,1.3rem + 1.2vw,2.3rem);
+  --step-3:clamp(2.05rem,1.5rem + 2.5vw,3.4rem);
+  --step-4:clamp(2.55rem,1.4rem + 5.4vw,5.5rem);
+
+  --gutter:clamp(18px,4vw,48px);
+  --max:1240px;
+  --radius:22px;
+  color-scheme:light;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px;overflow-x:clip}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--step-0)/1.6 var(--font-body);overflow-x:clip;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.42;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .11 0 0 0 0 .07 1.2 0 0 0 -.5'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,footer,.nav{position:relative;z-index:1}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;overflow-wrap:break-word}
+.nb{white-space:nowrap}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 2*var(--gutter),var(--max));margin-inline:auto}
+
+.skip{position:absolute;left:-999px;top:10px;z-index:40;background:var(--ink);color:var(--paper);padding:.7em 1em;border-radius:999px;text-decoration:none}
+.skip:focus{left:16px}
+
+/* scroll progress, drawn in oil */
+.progress{display:none;position:fixed;inset:0 0 auto 0;height:3px;z-index:30;background:linear-gradient(90deg,var(--olive),var(--oil));transform-origin:0 50%;transform:scaleX(0)}
+
+/* ---------- navigation ---------- */
+.nav{position:sticky;top:12px;z-index:20;width:min(100% - 24px,var(--max));margin:12px auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:8px 8px 8px 20px;border-radius:999px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--paper) 80%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 12px 30px -20px rgba(44,29,17,.5)}
+.brand{display:inline-flex;align-items:baseline;gap:.38em;text-decoration:none;white-space:nowrap;color:var(--kraft)}
+.brand-gk{font:800 1.5rem/1 var(--font-display);letter-spacing:-.03em}
+.brand-ec{font:400 1.22rem/1 var(--font-serif)}
+.nav-end{display:flex;align-items:center;gap:8px}
+.menu{display:inline-grid;place-content:center;gap:5px;width:40px;height:40px;flex:none;border:0;border-radius:50%;cursor:pointer;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.menu span{display:block;width:16px;height:1.8px;border-radius:2px;background:var(--ink);transition:transform .25s}
+.nav.open .menu span:first-child{transform:translateY(3.4px) rotate(45deg)}
+.nav.open .menu span:last-child{transform:translateY(-3.4px) rotate(-45deg)}
+.nav-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:2px;padding:8px;border-radius:22px;border:1px solid var(--line);background:var(--paper);box-shadow:0 18px 40px -20px rgba(44,29,17,.55)}
+.nav.open .nav-links{display:flex}
+.nav-links a{font-size:1rem;font-weight:500;text-decoration:none;padding:.85em 1em;border-radius:14px;color:var(--ink-soft);transition:background .2s,color .2s}
+.nav-links a:hover,.nav-links a[aria-current]{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+@media (min-width:900px){
+  .menu{display:none}
+  .nav-links{display:flex;position:static;flex-direction:row;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+  .nav-links a{font-size:.92rem;padding:.55em .95em;border-radius:999px}
+}
+@media (max-width:420px){.nav{padding-left:16px;gap:8px}.brand-gk{font-size:1.35rem}.brand-ec{font-size:1.1rem}.lang button{min-width:36px;padding:.65em .5em}}
+.lang{display:inline-flex;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.lang button{font:500 .8rem/1 var(--font-mono);letter-spacing:.04em;border:0;background:none;color:var(--ink-soft);padding:.65em .8em;min-width:42px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* ---------- shared type ---------- */
+.kicker{display:inline-flex;align-items:center;gap:.7em;margin:0 0 1.3em;font:500 var(--step--1)/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--olive)}
+.kicker::before{content:"";width:28px;height:1.5px;background:currentColor}
+h1{font-size:var(--step-4);font-weight:700;line-height:.98;letter-spacing:-.022em}
+h2{font-size:var(--step-3);font-weight:700;line-height:1.03;letter-spacing:-.02em}
+h1 em,h2 em{font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacing:-.005em;font-size:1.1em;color:var(--olive)}
+/* type pressed into the paper, lit from the top left like the mark */
+.deboss{color:transparent;background-color:#694424;-webkit-background-clip:text;background-clip:text;text-shadow:2px 3px 3px rgba(255,246,228,.32)}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(40px,7vw,92px) clamp(32px,5vw,64px);overflow-x:clip}
+.hero-grid{display:grid;gap:clamp(36px,5vw,72px);align-items:center}
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.lead{margin:1.3em 0 0;max-width:34em;font-size:var(--step-1);line-height:1.45;color:var(--ink-soft);text-wrap:pretty}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:2em}
+.btn{display:inline-flex;align-items:center;gap:.6em;font:600 1rem/1 var(--font-body);text-decoration:none;padding:1em 1.4em;border-radius:999px;border:1.5px solid var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.btn svg{width:1em;height:1em;flex:none;transition:transform .25s}
+.btn:hover svg{transform:translateY(3px)}
+.btn-solid{background:var(--ink);color:var(--paper)}
+.btn-solid:hover{background:var(--olive);border-color:var(--olive)}
+
+.plate{position:relative;margin:0;width:min(100%,520px);justify-self:center;perspective:1200px}
+.plate-oil{position:absolute;inset:-12% -10% -14% -10%;z-index:0;filter:blur(34px);mix-blend-mode:multiply;opacity:.8}
+.plate-oil i{position:absolute;border-radius:50%}
+.plate-oil i:nth-child(1){inset:8% 38% 30% 2%;background:radial-gradient(circle at 40% 40%,#D8B43A,transparent 70%)}
+.plate-oil i:nth-child(2){inset:36% 0 0 34%;background:radial-gradient(circle,#8E9A3A,transparent 70%)}
+.plate-oil i:nth-child(3){inset:0 6% 50% 46%;background:radial-gradient(circle,#C98F2B,transparent 68%)}
+.plate-tilt{position:relative;z-index:1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.plate-card{position:relative;overflow:hidden;border-radius:var(--radius);background:var(--paper-deep);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 4px rgba(44,29,17,.12),0 18px 30px -12px rgba(44,29,17,.35),0 50px 80px -40px rgba(44,29,17,.45)}
+.plate-card img{width:100%}
+.plate-sheen{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.55;background:radial-gradient(circle at var(--sx,28%) var(--sy,18%),rgba(255,255,255,.6),transparent 55%)}
+.plate-cap{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;margin-top:16px;font:500 var(--step--1)/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+/* stand-in card, shown only when logo-card.jpg is not next to this file */
+.plate-fallback{display:none;aspect-ratio:905/680;place-content:center;justify-items:center;gap:.15em;
+  background:radial-gradient(circle at 28% 18%,#EEE2CE,var(--paper-deep) 62%)}
+.plate-card.noimg img{display:none}
+.plate-card.noimg .plate-fallback{display:grid}
+.fb-gk{font:800 clamp(5rem,15vw,9.5rem)/.85 var(--font-display);letter-spacing:-.045em}
+.fb-ec{font:400 clamp(1.7rem,4.4vw,2.8rem)/1 var(--font-serif);letter-spacing:-.01em}
+
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:clamp(36px,5vw,64px) 0 0;border-top:1.5px solid var(--ink)}
+@media (min-width:760px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.facts div{padding:18px 16px 18px 0;border-bottom:1px solid var(--line);min-width:0}
+.facts dt{font:500 .74rem/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.facts dd{margin:.45em 0 0;font:600 var(--step-1)/1.15 var(--font-display);letter-spacing:-.01em}
+
+/* ---------- the word band ---------- */
+.band{overflow:clip;padding-block:clamp(20px,4vw,48px);-webkit-user-select:none;user-select:none}
+.band-track{display:flex;width:max-content}
+.band-track span{padding-right:.42em;white-space:nowrap;font:800 clamp(4.2rem,15vw,12rem)/1 var(--font-display);letter-spacing:-.025em}
+.band-track span::after{content:"";display:inline-block;width:.16em;height:.16em;margin-left:.42em;border-radius:50%;background:var(--olive);vertical-align:.28em}
+
+/* ---------- sections ---------- */
+.section{padding-block:clamp(56px,9vw,124px)}
+.split{display:grid;gap:clamp(24px,4vw,64px)}
+@media (min-width:900px){.split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.split-head{position:sticky;top:112px}}
+.prose p{margin:0;max-width:36em;font-size:var(--step-1);line-height:1.5;text-wrap:pretty}
+.prose p + p{margin-top:1em;color:var(--ink-soft)}
+
+/* ---------- company register ---------- */
+.company{display:grid;gap:clamp(24px,4vw,56px);background:var(--espresso);color:var(--paper);border-radius:clamp(22px,3vw,36px);padding:clamp(24px,5vw,64px)}
+@media (min-width:900px){.company{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.company .kicker,.company h2 em{color:var(--oil)}
+.company :focus-visible{outline-color:var(--oil)}
+.company-intro{margin:1.2em 0 0;max-width:28em;color:rgba(241,232,217,.74)}
+.reg{margin:0;border-top:1px solid rgba(241,232,217,.3)}
+.reg-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(241,232,217,.14)}
+.reg dt{grid-column:1/-1;font:500 .72rem/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(241,232,217,.62)}
+.reg dd{display:contents;margin:0}
+.val{min-width:0;overflow-wrap:anywhere;font:500 clamp(1rem,.9rem + .55vw,1.28rem)/1.3 var(--font-mono);font-variant-numeric:tabular-nums}
+.copy{font:500 .78rem/1 var(--font-mono);letter-spacing:.04em;min-width:5.6em;padding:.75em .9em;border-radius:999px;cursor:pointer;color:var(--paper);background:rgba(241,232,217,.1);border:1px solid rgba(241,232,217,.24);transition:background .2s,color .2s,border-color .2s}
+.copy:hover{background:var(--paper);color:var(--espresso)}
+.copy.done{background:var(--oil);border-color:var(--oil);color:var(--espresso)}
+.reg-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px}
+.btn-oil{background:var(--oil);border-color:var(--oil);color:var(--espresso)}
+.btn-oil:hover{background:var(--paper);border-color:var(--paper)}
+.status{min-height:1.5em;margin:0;font-size:.92rem;color:var(--oil)}
+
+/* ---------- company page extras ---------- */
+.about-body{display:grid;gap:clamp(24px,3vw,40px)}
+.wink{display:flex;align-items:center;gap:clamp(14px,2vw,24px);padding-top:clamp(20px,2.5vw,30px);border-top:1px solid var(--line)}
+.sprig{flex:none;width:clamp(92px,12vw,140px);color:var(--olive)}
+.wink p{margin:0;font:italic 400 var(--step-2)/1.15 var(--font-serif);color:var(--olive);text-wrap:balance}
+#company{margin-bottom:clamp(56px,9vw,124px)}
+.linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.25em}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,52px) 32px}
+.foot-mark{margin:0;white-space:nowrap;font:800 clamp(3.6rem,17vw,13rem)/.95 var(--font-display);letter-spacing:-.03em}
+.foot-mark span{font:400 .62em/1 var(--font-serif);letter-spacing:-.02em;margin-left:.1em}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;margin-top:24px;font:400 .8rem/1.6 var(--font-mono);color:var(--ink-soft)}
+.foot-row a{text-underline-offset:.25em}
+
+/* ---------- motion: one pressed-in entrance, slow oil, scroll-linked detail ---------- */
+@keyframes press{from{transform:translateY(-18px) scale(1.04)}}
+@keyframes drift{from{transform:translate(-4%,3%) scale(.95)}to{transform:translate(5%,-4%) scale(1.08)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes rise{from{opacity:.3;transform:translateY(26px)}}
+@media (prefers-reduced-motion:no-preference){
+  .plate-card{animation:press .9s cubic-bezier(.2,.8,.2,1) .1s backwards}
+  .plate-oil i{animation:drift 22s ease-in-out infinite alternate}
+  .plate-oil i:nth-child(2){animation-duration:28s;animation-delay:-8s}
+  .plate-oil i:nth-child(3){animation-duration:25s;animation-delay:-14s}
+  .band-track{animation:slide 60s linear infinite}
+  @supports (animation-timeline:view()){
+    .progress{display:block;animation:grow linear both;animation-timeline:scroll(root)}
+    .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><path id="leaf" d="M0 0C10-9 28-9 42 0 28 9 10 9 0 0Z"/></defs>
+  <symbol id="branch" viewBox="0 0 230 125">
+    <path d="M10 100C70 78 130 62 210 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <g fill="currentColor">
+      <use href="#leaf" transform="translate(37 90) rotate(-70)"/>
+      <use href="#leaf" transform="translate(64 81) rotate(22)"/>
+      <use href="#leaf" transform="translate(93 71) rotate(-68)"/>
+      <use href="#leaf" transform="translate(122 60) rotate(16)"/>
+      <use href="#leaf" transform="translate(153 47) rotate(-64)"/>
+      <use href="#leaf" transform="translate(187 32) rotate(8)"/>
+      <use href="#leaf" transform="translate(208 21) rotate(-34) scale(.8)"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M80 76q3 6 4 11"/><path d="M138 54q3 6 5 11"/></g>
+    <g fill="#C9A227" stroke="#2C1D11" stroke-opacity=".18"><ellipse cx="85" cy="97" rx="7.5" ry="10" transform="rotate(-12 85 97)"/><ellipse cx="144" cy="75" rx="7.5" ry="10" transform="rotate(-12 144 75)"/></g>
+  </symbol>
+</svg>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="GK e-commerce"><span class="brand-gk">GK</span><span class="brand-ec">e-commerce</span></a>
+  <nav class="nav-links" id="nav-links" aria-label="Sections">
+    <a href="#home" data-i18n="nav.about">About</a>
+    <a href="#company" data-i18n="nav.company">Company details</a>
+  </nav>
+  <div class="nav-end">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="lang-en" data-lang="en" aria-pressed="true" aria-label="English">EN</button>
+    <button type="button" id="lang-pt" data-lang="pt" aria-pressed="false" aria-label="Português">PT</button>
+    <button type="button" id="lang-nl" data-lang="nl" aria-pressed="false" aria-label="Nederlands">NL</button>
+  </div>
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <div id="home">
+
+  <section class="hero">
+   <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker" data-i18n="home.eyebrow">Trading company in the Netherlands</p>
+        <h1 data-i18n="home.title">Food and <span class="nb">non-food</span>, <em>sold online.</em></h1>
+        <p class="lead" data-i18n="home.lead">GK e-commerce is a Dutch trading company. We trade in food and <span class="nb">non-food</span> products and sell them online.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#company"><span data-i18n="nav.company">Company details</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <figure class="plate">
+        <div class="plate-oil" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="plate-tilt">
+          <div class="plate-card">
+            <img src="logo-card.jpg" width="905" height="680" alt="GK e-commerce logo pressed into kraft paper" data-i18n-alt="hero.alt" onerror="this.parentNode.classList.add('noimg')">
+            <div class="plate-fallback" aria-hidden="true"><span class="fb-gk deboss">GK</span><span class="fb-ec deboss">e-commerce</span></div>
+            <span class="plate-sheen" aria-hidden="true"></span>
+          </div>
+        </div>
+        <figcaption class="plate-cap" aria-hidden="true"><span>food</span><span>non-food</span><span>e-commerce</span></figcaption>
+      </figure>
+    </div>
+
+    <dl class="facts">
+      <div><dt data-i18n="fact1k">Registered in</dt><dd data-i18n="fact1v">The Netherlands</dd></div>
+      <div><dt data-i18n="fact2k">Trade</dt><dd data-i18n="fact2v">Food and <span class="nb">non-food</span></dd></div>
+      <div><dt data-i18n="fact3k">Sales model</dt><dd data-i18n="fact3v">E-commerce</dd></div>
+      <div><dt data-i18n="co.l2">Legal form</dt><dd data-i18n="fact4v2">General partnership</dd></div>
+    </dl>
+   </div>
+  </section>
+
+  <div class="band" aria-hidden="true">
+    <div class="band-track">
+      <span class="deboss">food</span><span class="deboss">non-food</span><span class="deboss">e-commerce</span>
+      <span class="deboss">food</span><span class="deboss">non-food</span><span class="deboss">e-commerce</span>
+      <span class="deboss">food</span><span class="deboss">non-food</span><span class="deboss">e-commerce</span>
+      <span class="deboss">food</span><span class="deboss">non-food</span><span class="deboss">e-commerce</span>
+    </div>
+  </div>
+
+  <section class="section wrap" id="about">
+    <div class="split">
+      <div class="split-head">
+        <p class="kicker" data-i18n="about.kicker">Who we are</p>
+        <h2 data-i18n="about.title">A Dutch trading company, <em>built for online sales.</em></h2>
+      </div>
+      <div class="about-body">
+        <div class="prose reveal">
+          <p data-i18n="about.p1">GK e-commerce V.O.F. is a general partnership registered with the Netherlands Chamber of Commerce (KvK). You will find our registration details below.</p>
+        </div>
+        <div class="wink reveal">
+          <svg class="sprig" viewBox="0 0 230 125" aria-hidden="true"><use href="#branch"/></svg>
+          <p data-i18n="wink">New in our range: olive oil.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <section class="wrap" id="company">
+    <div class="company">
+      <div>
+        <p class="kicker" data-i18n="co.kicker">Registration</p>
+        <h2 data-i18n="co.title">Company details, <em>ready to copy.</em></h2>
+        <p class="company-intro" data-i18n="co.intro">The official registration details of GK e-commerce V.O.F.</p>
+      </div>
+      <div>
+        <dl class="reg" id="reg">
+          <div class="reg-row"><dt data-i18n="co.l1">Legal name</dt><dd><span class="val">GK e-commerce V.O.F.</span><button type="button" class="copy" id="copy-name" data-copy="GK e-commerce V.O.F.">Copy</button></dd></div>
+          <div class="reg-row"><dt data-i18n="co.l2">Legal form</dt><dd><span class="val" data-i18n="co.v2">General partnership (V.O.F.), the Netherlands</span><button type="button" class="copy" id="copy-form" data-copy-self="true">Copy</button></dd></div>
+          <div class="reg-row"><dt data-i18n="co.l3">Chamber of Commerce (KvK)</dt><dd><span class="val">42065433</span><button type="button" class="copy" id="copy-kvk" data-copy="42065433">Copy</button></dd></div>
+          <div class="reg-row"><dt data-i18n="co.l4">VAT ID</dt><dd><span class="val">NL869548694B01</span><button type="button" class="copy" id="copy-vat" data-copy="NL869548694B01">Copy</button></dd></div>
+          <div class="reg-row"><dt data-i18n="co.l5">EORI</dt><dd><span class="val">NL869548694</span><button type="button" class="copy" id="copy-eori" data-copy="NL869548694">Copy</button></dd></div>
+        </dl>
+        <div class="reg-foot">
+          <button type="button" class="btn btn-oil" id="copy-all"><span data-i18n="co.all">Copy all details</span></button>
+          <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-mark deboss" aria-hidden="true">GK<span>e-commerce</span></p>
+    <div class="foot-row">
+      <span>GK e-commerce V.O.F. · KvK 42065433 · NL869548694B01</span>
+      <span data-i18n="foot.tag">Food and <span class="nb">non-food</span>, sold online.</span>
+      <span>© 2026 · <button type="button" class="linkbtn" id="to-top" data-i18n="foot.top">Back to top</button></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var I18N = {
+    en: {
+      "skip": "Skip to content",
+      "nav.about": "About",
+      "nav.company": "Company details",
+      "home.eyebrow": "Trading company in the Netherlands",
+      "home.title": "Food and <span class='nb'>non-food</span>, <em>sold online.</em>",
+      "home.lead": "GK e-commerce is a Dutch trading company. We trade in food and <span class='nb'>non-food</span> products and sell them online.",
+      "hero.alt": "GK e-commerce logo pressed into kraft paper",
+      "fact1k": "Registered in",
+      "fact1v": "The Netherlands",
+      "fact2k": "Trade",
+      "fact2v": "Food and <span class='nb'>non-food</span>",
+      "fact3k": "Sales model",
+      "fact3v": "E-commerce",
+      "fact4v2": "General partnership",
+      "about.kicker": "Who we are",
+      "about.title": "A Dutch trading company, <em>built for online sales.</em>",
+      "about.p1": "GK e-commerce V.O.F. is a general partnership registered with the Netherlands Chamber of Commerce (KvK). You will find our registration details below.",
+      "wink": "New in our range: olive oil.",
+      "co.kicker": "Registration",
+      "co.title": "Company details, <em>ready to copy.</em>",
+      "co.intro": "The official registration details of GK e-commerce V.O.F.",
+      "co.l1": "Legal name",
+      "co.l2": "Legal form",
+      "co.v2": "General partnership (V.O.F.), the Netherlands",
+      "co.l3": "Chamber of Commerce (KvK)",
+      "co.l4": "VAT ID",
+      "co.l5": "EORI",
+      "co.copy": "Copy",
+      "co.copied": "Copied",
+      "co.all": "Copy all details",
+      "co.fail": "Copying is blocked here. Select the text instead.",
+      "foot.tag": "Food and <span class='nb'>non-food</span>, sold online.",
+      "foot.top": "Back to top"
+    },
+    pt: {
+      "skip": "Saltar para o conteúdo",
+      "nav.about": "Quem somos",
+      "nav.company": "Dados da empresa",
+      "home.eyebrow": "Empresa comercial nos Países Baixos",
+      "home.title": "Alimentar e não alimentar, <em>vendido online.</em>",
+      "home.lead": "A GK e-commerce é uma empresa comercial neerlandesa. Comercializamos produtos alimentares e não alimentares e vendemo-los online.",
+      "hero.alt": "Logótipo da GK e-commerce gravado em papel kraft",
+      "fact1k": "Registada em",
+      "fact1v": "Países Baixos",
+      "fact2k": "Atividade",
+      "fact2v": "Alimentar e não alimentar",
+      "fact3k": "Modelo de venda",
+      "fact3v": "Comércio eletrónico",
+      "fact4v2": "Sociedade em nome coletivo",
+      "about.kicker": "Quem somos",
+      "about.title": "Uma empresa comercial neerlandesa, <em>pensada para a venda online.</em>",
+      "about.p1": "A GK e-commerce V.O.F. é uma sociedade em nome coletivo registada na Câmara de Comércio dos Países Baixos (KvK). Os nossos dados de registo encontram-se mais abaixo.",
+      "wink": "Novidade na nossa gama: azeite.",
+      "co.kicker": "Registo",
+      "co.title": "Dados da empresa, <em>prontos a copiar.</em>",
+      "co.intro": "Os dados oficiais de registo da GK e-commerce V.O.F.",
+      "co.l1": "Denominação social",
+      "co.l2": "Forma jurídica",
+      "co.v2": "Sociedade em nome coletivo (V.O.F.), Países Baixos",
+      "co.l3": "Câmara de Comércio (KvK)",
+      "co.l4": "N.º de IVA",
+      "co.l5": "EORI",
+      "co.copy": "Copiar",
+      "co.copied": "Copiado",
+      "co.all": "Copiar todos os dados",
+      "co.fail": "A cópia está bloqueada aqui. Selecione o texto.",
+      "foot.tag": "Alimentar e não alimentar, vendido online.",
+      "foot.top": "Voltar ao topo"
+    },
+    nl: {
+      "skip": "Naar de inhoud",
+      "nav.about": "Over ons",
+      "nav.company": "Bedrijfsgegevens",
+      "home.eyebrow": "Handelsorganisatie in Nederland",
+      "home.title": "Food en <span class='nb'>non-food</span>, <em>online verkocht.</em>",
+      "home.lead": "GK e-commerce is een Nederlandse handelsorganisatie. Wij handelen in food en <span class='nb'>non-food</span> en verkopen online.",
+      "hero.alt": "Logo van GK e-commerce, geperst in kraftpapier",
+      "fact1k": "Ingeschreven in",
+      "fact1v": "Nederland",
+      "fact2k": "Handel",
+      "fact2v": "Food en <span class='nb'>non-food</span>",
+      "fact3k": "Verkoopmodel",
+      "fact3v": "E-commerce",
+      "fact4v2": "Vennootschap onder firma",
+      "about.kicker": "Wie wij zijn",
+      "about.title": "Een Nederlandse handelsorganisatie, <em>gebouwd voor online verkoop.</em>",
+      "about.p1": "GK e-commerce V.O.F. is een vennootschap onder firma, ingeschreven bij de Kamer van Koophandel (KvK). Onze registratiegegevens staan hieronder.",
+      "wink": "Nieuw in ons assortiment: olijfolie.",
+      "co.kicker": "Registratie",
+      "co.title": "Onze gegevens, <em>klaar om te kopiëren.</em>",
+      "co.intro": "De officiële registratiegegevens van GK e-commerce V.O.F.",
+      "co.l1": "Officiële naam",
+      "co.l2": "Rechtsvorm",
+      "co.v2": "Vennootschap onder firma (V.O.F.), Nederland",
+      "co.l3": "KvK-nummer",
+      "co.l4": "Btw-nummer",
+      "co.l5": "EORI-nummer",
+      "co.copy": "Kopieer",
+      "co.copied": "Gekopieerd",
+      "co.all": "Alle gegevens kopiëren",
+      "co.fail": "Kopiëren is hier geblokkeerd. Selecteer de tekst.",
+      "foot.tag": "Food en <span class='nb'>non-food</span>, online verkocht.",
+      "foot.top": "Terug naar boven"
+    }
+  };
+
+  var root = document.documentElement;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var status = document.getElementById("copy-status");
+  var lang = "en";
+
+  function t(key) {
+    var v = I18N[lang] && I18N[lang][key];
+    return v != null ? v : (I18N.en[key] || "");
+  }
+
+  /* ---- language ---- */
+  function apply(next) {
+    lang = I18N[next] ? next : "en";
+    root.lang = lang === "pt" ? "pt-PT" : lang;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var v = t(el.getAttribute("data-i18n"));
+      if (v) el.innerHTML = v;
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      el.alt = t(el.getAttribute("data-i18n-alt"));
+    });
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+    });
+    document.querySelectorAll(".copy").forEach(function (b) {
+      b.textContent = t("co.copy");
+      b.classList.remove("done");
+    });
+    status.textContent = "";
+  }
+
+  var stored = "";
+  try { stored = window.localStorage.getItem("gk-lang") || ""; } catch (e) { stored = ""; }
+  if (!stored) {
+    var n = (navigator.language || "en").toLowerCase();
+    stored = n.indexOf("pt") === 0 ? "pt" : n.indexOf("nl") === 0 ? "nl" : "en";
+  }
+  apply(stored);
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var next = b.getAttribute("data-lang");
+      if (document.startViewTransition && !reduce) document.startViewTransition(function () { apply(next); });
+      else apply(next);
+      try { window.localStorage.setItem("gk-lang", next); } catch (e) { /* preference only */ }
+    });
+  });
+
+  /* ---- copy company details ---- */
+  function selectNode(node) {
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(node);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    } catch (e) { /* nothing to select */ }
+  }
+  function copy(text, btn, fallbackNode) {
+    var ok = function () {
+      status.textContent = t("co.copied");
+      if (btn.classList.contains("copy")) {
+        btn.textContent = "✓";
+        btn.classList.add("done");
+        window.setTimeout(function () { btn.textContent = t("co.copy"); btn.classList.remove("done"); }, 1600);
+      }
+    };
+    var fail = function () {
+      status.textContent = t("co.fail");
+      if (fallbackNode) selectNode(fallbackNode);
+    };
+    try { navigator.clipboard.writeText(text).then(ok, fail); } catch (e) { fail(); }
+  }
+  document.querySelectorAll(".copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var val = b.closest(".reg-row").querySelector(".val");
+      copy(b.getAttribute("data-copy") || val.textContent.trim(), b, val);
+    });
+  });
+  document.getElementById("copy-all").addEventListener("click", function () {
+    var lines = [];
+    document.querySelectorAll("#reg .reg-row").forEach(function (row) {
+      var b = row.querySelector(".copy");
+      var val = row.querySelector(".val");
+      lines.push(row.querySelector("dt").textContent.trim() + ": " + (b.getAttribute("data-copy") || val.textContent.trim()));
+    });
+    copy(lines.join("\n"), this, document.getElementById("reg"));
+  });
+
+  /* ---- the logo card follows the pointer ---- */
+  if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll(".plate").forEach(function (plate) {
+      plate.addEventListener("pointermove", function (e) {
+        var r = plate.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        plate.style.setProperty("--ry", (x * 10).toFixed(2) + "deg");
+        plate.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
+        plate.style.setProperty("--sx", ((x + 0.5) * 100).toFixed(1) + "%");
+        plate.style.setProperty("--sy", ((y + 0.5) * 100).toFixed(1) + "%");
+      });
+      plate.addEventListener("pointerleave", function () {
+        ["--rx", "--ry", "--sx", "--sy"].forEach(function (p) { plate.style.removeProperty(p); });
+      });
+    });
+  }
+
+  /* ---- navigation: mark the current link, close the menu after a choice ---- */
+  var nav = document.getElementById("nav");
+  var menu = document.getElementById("menu");
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+
+  function closeMenu() {
+    nav.classList.remove("open");
+    menu.setAttribute("aria-expanded", "false");
+  }
+  function mark() {
+    var active = window.location.hash === "#company" ? "#company" : "#home";
+    links.forEach(function (a) {
+      if (a.getAttribute("href") === active) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("hashchange", function () { closeMenu(); mark(); });
+  mark();
+
+  menu.addEventListener("click", function () {
+    var open = !nav.classList.contains("open");
+    nav.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", String(open));
+  });
+  links.forEach(function (a) { a.addEventListener("click", closeMenu); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+  document.getElementById("to-top").addEventListener("click", function () { window.scrollTo(0, 0); });
+})();
+</script>
+</body>
+</html>
