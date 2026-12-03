@@ -10,16 +10,13 @@
 <meta property="og:title" content="GK e-commerce">
 <meta property="og:description" content="GK e-commerce V.O.F. is a Dutch trading company in food and non-food products, sold online.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E3D3BB'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='900' font-size='30' text-anchor='middle' fill='%23865D37'%3EGK%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Fonts are hosted with the page (SIL Open Font License), so no visitor data goes to Google. */
-@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/bricolage-grotesque.woff2) format("woff2-variations"),url(fonts/bricolage-grotesque.woff2) format("woff2")}
-@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/instrument-sans.woff2) format("woff2-variations"),url(fonts/instrument-sans.woff2) format("woff2")}
-@font-face{font-family:"Instrument Serif";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/instrument-serif.woff2) format("woff2")}
-@font-face{font-family:"Instrument Serif";font-style:italic;font-display:swap;font-weight:400;src:url(fonts/instrument-serif-italic.woff2) format("woff2")}
-@font-face{font-family:"DM Mono";font-style:normal;font-display:swap;font-weight:400;src:url(fonts/dm-mono-400.woff2) format("woff2")}
-@font-face{font-family:"DM Mono";font-style:normal;font-display:swap;font-weight:500;src:url(fonts/dm-mono-500.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/hanken-grotesk.woff2) format("woff2-variations"),url(fonts/hanken-grotesk.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/newsreader.woff2) format("woff2-variations"),url(fonts/newsreader.woff2) format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-display:swap;font-weight:200 800;src:url(fonts/newsreader-italic.woff2) format("woff2-variations"),url(fonts/newsreader-italic.woff2) format("woff2")}
 
 :root{
   /* Layout: one kraft sheet. Asymmetric 5/7 editorial grid, display type pressed into the paper like the logo,
@@ -34,10 +31,11 @@
   --espresso:#261910;     /* dark panels */
   --line:color-mix(in srgb,var(--ink) 14%,transparent);
 
-  --font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
-  --font-serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
-  --font-body:"Instrument Sans","Segoe UI",system-ui,-apple-system,sans-serif;
-  --font-mono:"DM Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* font variant: one grotesk for headings, text and labels, one serif for the accents */
+  --font-display:"Hanken Grotesk","Helvetica Neue",Arial,system-ui,sans-serif;
+  --font-serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --font-body:"Hanken Grotesk","Helvetica Neue",Arial,system-ui,sans-serif;
+  --font-mono:"Hanken Grotesk","Helvetica Neue",Arial,system-ui,sans-serif;
 
   --step--1:clamp(.8rem,.77rem + .15vw,.9rem);
   --step-0:clamp(1rem,.96rem + .2vw,1.125rem);
@@ -104,7 +102,7 @@ h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;overflow-wra
 .kicker::before{content:"";width:28px;height:1.5px;background:currentColor}
 h1{font-size:var(--step-4);font-weight:700;line-height:.98;letter-spacing:-.022em}
 h2{font-size:var(--step-3);font-weight:700;line-height:1.03;letter-spacing:-.02em}
-h1 em,h2 em{font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacing:-.005em;font-size:1.1em;color:var(--olive)}
+h1 em,h2 em{font-family:var(--font-serif);font-style:italic;font-weight:400;letter-spacing:-.01em;font-size:1.04em;color:var(--olive)}
 /* type pressed into the paper, lit from the top left like the mark */
 .deboss{color:transparent;background-color:#694424;-webkit-background-clip:text;background-clip:text;text-shadow:2px 3px 3px rgba(255,246,228,.32)}
 
