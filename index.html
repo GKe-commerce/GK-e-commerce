@@ -186,6 +186,20 @@ h1 em,h2 em{font-family:var(--font-serif);font-style:italic;font-weight:400;lett
 #company{margin-bottom:clamp(56px,9vw,124px)}
 .linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.25em}
 
+/* ---------- contact: for producers and partners ---------- */
+#contact{padding-top:0}
+.contact-body{display:grid;gap:clamp(20px,2.5vw,30px)}
+.mail{justify-self:start;max-width:100%;overflow-wrap:anywhere;font:700 var(--step-2)/1.1 var(--font-display);letter-spacing:-.015em;color:var(--kraft);
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em;transition:color .2s}
+.mail:hover{color:var(--olive)}
+.contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.copy-light{font:500 .8rem/1 var(--font-mono);letter-spacing:.04em;min-width:6em;padding:1.05em 1.2em;border-radius:999px;cursor:pointer;color:var(--ink);background:transparent;border:1.5px solid var(--ink);transition:background .2s,color .2s,border-color .2s}
+.copy-light:hover{background:var(--ink);color:var(--paper)}
+.copy-light.done{background:var(--olive);border-color:var(--olive);color:var(--paper)}
+.mail-status{min-height:1.5em;margin:0;font-size:.92rem;color:var(--olive)}
+.ask{margin:0;max-width:36em;padding-top:clamp(18px,2vw,24px);border-top:1px solid var(--line);color:var(--ink-soft)}
+.foot-row a{color:inherit}
+
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,52px) 32px}
 .foot-mark{margin:0;white-space:nowrap;font:800 clamp(3.6rem,17vw,13rem)/.95 var(--font-display);letter-spacing:-.03em}
@@ -238,6 +252,7 @@ footer{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,52px) 32px}
   <nav class="nav-links" id="nav-links" aria-label="Sections">
     <a href="#home" data-i18n="nav.about">About</a>
     <a href="#company" data-i18n="nav.company">Company details</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
   </nav>
   <div class="nav-end">
   <div class="lang" role="group" aria-label="Language">
@@ -262,6 +277,7 @@ footer{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,52px) 32px}
         <p class="lead" data-i18n="home.lead">GK e-commerce is a Dutch trading company. We trade in food and <span class="nb">non-food</span> products and sell them online.</p>
         <div class="actions">
           <a class="btn btn-solid" href="#company"><span data-i18n="nav.company">Company details</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn" href="#contact"><span data-i18n="nav.contact">Contact</span></a>
         </div>
       </div>
       <figure class="plate">
@@ -338,6 +354,27 @@ footer{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,52px) 32px}
     </div>
   </section>
 
+  <section class="section wrap" id="contact">
+    <div class="split">
+      <div class="split-head">
+        <p class="kicker" data-i18n="ct.kicker">For producers and partners</p>
+        <h2 data-i18n="ct.title">You make it. <em>We build the brand.</em></h2>
+      </div>
+      <div class="contact-body">
+        <div class="prose reveal">
+          <p data-i18n="ct.p1">We are looking for producers with good products. We sell your products online, or we build a new brand around them together.</p>
+        </div>
+        <a class="mail" data-mailto href="mailto:info@gkecommerce.com">info@gkecommerce.com</a>
+        <div class="contact-actions">
+          <a class="btn btn-solid" data-mailto href="mailto:info@gkecommerce.com"><span data-i18n="ct.send">Send an email</span></a>
+          <button type="button" class="copy-light" id="copy-mail">Copy</button>
+          <p class="mail-status" id="mail-status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="ask" data-i18n="ct.ask">Tell us what you make, where you are based and your minimum order quantity.</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -345,6 +382,7 @@ footer{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,52px) 32px}
     <p class="foot-mark deboss" aria-hidden="true">GK<span>e-commerce</span></p>
     <div class="foot-row">
       <span>GK e-commerce V.O.F. · KvK 42065433 · NL869548694B01</span>
+      <a data-mailto href="mailto:info@gkecommerce.com">info@gkecommerce.com</a>
       <span data-i18n="foot.tag">Food and <span class="nb">non-food</span>, sold online.</span>
       <span>© 2026 · <button type="button" class="linkbtn" id="to-top" data-i18n="foot.top">Back to top</button></span>
     </div>
@@ -387,7 +425,15 @@ footer{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,52px) 32px}
       "co.all": "Copy all details",
       "co.fail": "Copying is blocked here. Select the text instead.",
       "foot.tag": "Food and <span class='nb'>non-food</span>, sold online.",
-      "foot.top": "Back to top"
+      "foot.top": "Back to top",
+      "nav.contact": "Contact",
+      "ct.kicker": "For producers and partners",
+      "ct.title": "You make it. <em>We build the brand.</em>",
+      "ct.p1": "We are looking for producers with good products. We sell your products online, or we build a new brand around them together.",
+      "ct.send": "Send an email",
+      "ct.ask": "Tell us what you make, where you are based and your minimum order quantity.",
+      "ct.subject": "Producer enquiry for GK e-commerce",
+      "ct.copied": "Email address copied."
     },
     pt: {
       "skip": "Saltar para o conteúdo",
@@ -422,7 +468,15 @@ footer{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,52px) 32px}
       "co.all": "Copiar todos os dados",
       "co.fail": "A cópia está bloqueada aqui. Selecione o texto.",
       "foot.tag": "Alimentar e não alimentar, vendido online.",
-      "foot.top": "Voltar ao topo"
+      "foot.top": "Voltar ao topo",
+      "nav.contact": "Contacto",
+      "ct.kicker": "Para produtores e parceiros",
+      "ct.title": "Vocês produzem. <em>Nós construímos a marca.</em>",
+      "ct.p1": "Procuramos produtores com bons produtos. Vendemos os vossos produtos online, ou construímos juntos uma nova marca à sua volta.",
+      "ct.send": "Enviar e-mail",
+      "ct.ask": "Contem-nos o que produzem, onde estão localizados e qual é a vossa quantidade mínima de encomenda.",
+      "ct.subject": "Contacto de produtor para a GK e-commerce",
+      "ct.copied": "Endereço de e-mail copiado."
     },
     nl: {
       "skip": "Naar de inhoud",
@@ -457,7 +511,15 @@ footer{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,52px) 32px}
       "co.all": "Alle gegevens kopiëren",
       "co.fail": "Kopiëren is hier geblokkeerd. Selecteer de tekst.",
       "foot.tag": "Food en <span class='nb'>non-food</span>, online verkocht.",
-      "foot.top": "Terug naar boven"
+      "foot.top": "Terug naar boven",
+      "nav.contact": "Contact",
+      "ct.kicker": "Voor producenten en partners",
+      "ct.title": "Jullie maken het. <em>Wij bouwen het merk.</em>",
+      "ct.p1": "We zoeken producenten met goede producten. We verkopen jullie producten online, of we bouwen er samen een nieuw merk omheen.",
+      "ct.send": "Stuur een e-mail",
+      "ct.ask": "Vertel ons wat jullie maken, waar jullie gevestigd zijn en wat jullie minimale bestelhoeveelheid is.",
+      "ct.subject": "Aanmelding producent voor GK e-commerce",
+      "ct.copied": "E-mailadres gekopieerd."
     }
   };
 
@@ -465,6 +527,9 @@ footer{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,52px) 32px}
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var status = document.getElementById("copy-status");
   var lang = "en";
+  var MAIL = "info@gkecommerce.com";
+  var mailStatus = document.getElementById("mail-status");
+  var copyMail = document.getElementById("copy-mail");
 
   function t(key) {
     var v = I18N[lang] && I18N[lang][key];
@@ -490,6 +555,11 @@ footer{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,52px) 32px}
       b.classList.remove("done");
     });
     status.textContent = "";
+    var href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(t("ct.subject"));
+    document.querySelectorAll("[data-mailto]").forEach(function (a) { a.href = href; });
+    copyMail.textContent = t("co.copy");
+    copyMail.classList.remove("done");
+    mailStatus.textContent = "";
   }
 
   var stored = "";
@@ -550,6 +620,22 @@ footer{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,52px) 32px}
     copy(lines.join("\n"), this, document.getElementById("reg"));
   });
 
+  /* ---- copy the email address ---- */
+  copyMail.addEventListener("click", function () {
+    var mailLink = document.querySelector(".mail");
+    var ok = function () {
+      mailStatus.textContent = t("ct.copied");
+      copyMail.textContent = "✓";
+      copyMail.classList.add("done");
+      window.setTimeout(function () { copyMail.textContent = t("co.copy"); copyMail.classList.remove("done"); }, 1600);
+    };
+    var fail = function () {
+      mailStatus.textContent = t("co.fail");
+      selectNode(mailLink);
+    };
+    try { navigator.clipboard.writeText(MAIL).then(ok, fail); } catch (e) { fail(); }
+  });
+
   /* ---- the logo card follows the pointer ---- */
   if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     document.querySelectorAll(".plate").forEach(function (plate) {
@@ -578,7 +664,8 @@ footer{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,52px) 32px}
     menu.setAttribute("aria-expanded", "false");
   }
   function mark() {
-    var active = window.location.hash === "#company" ? "#company" : "#home";
+    var h = window.location.hash;
+    var active = (h === "#company" || h === "#contact") ? h : "#home";
     links.forEach(function (a) {
       if (a.getAttribute("href") === active) a.setAttribute("aria-current", "true");
       else a.removeAttribute("aria-current");
